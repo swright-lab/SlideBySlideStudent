@@ -1,7 +1,7 @@
 /* BEFORE AND AFTER SURVEYS
    To collect results in a Google Sheet, follow "Collect survey results" in README.md
    and paste your link between the quotes on the next line. Leave it empty to collect nothing. */
-window.SBS_SURVEY_LINK='';
+window.SBS_SURVEY_LINK='https://docs.google.com/forms/d/e/1FAIpQLSfPeR-ouuYe9r8mRm8QkMdOgDah2rCi0EAnCFxejk9YTOHsOA/viewform?usp=pp_url&entry.1952211873=ZZPATHZZ&entry.1600937147=ZZTOOLZZ&entry.1138709560=ZZCBZZ&entry.750743595=ZZCAZZ&entry.1557480392=ZZKBZZ&entry.454849949=ZZKAZZ&entry.1412497349=ZZSKILLSZZ&entry.1910924352=ZZHELPEDZZ&entry.772638225=ZZUNCLEARZZ&entry.1807483505=ZZNEXTZZ&entry.35758319=ZZFOLLOWZZ&entry.1148888585=ZZNAMEZZ';
 
 /* skills: rated 1 to 4 before and after.
    know: the same questions before and after. The first answer is right, the second is a common misconception. */
