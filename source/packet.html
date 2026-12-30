@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slide by Slide packet</title>
+<style>
+@font-face{font-family:AH;src:url(../assets/AtkinsonHyperlegibleNext.woff2) format("woff2");font-weight:200 800}
+@page{size:Letter;margin:.65in .7in .75in}
+*{box-sizing:border-box}body{margin:0;font:11.5pt/1.42 AH,Verdana,sans-serif;color:#1E2A5A;-webkit-print-color-adjust:exact}
+h1{font-size:23pt;line-height:1.12;margin:0 0 5pt}h2{font-size:14.5pt;margin:16pt 0 5pt;break-after:avoid}h3{font-size:12.5pt;margin:0 0 3pt}p{margin:0 0 5pt}
+.pg{break-before:page}.pg:first-child{break-before:auto}.goal{color:#4F587A;margin-bottom:9pt}
+.st{display:grid;grid-template-columns:2.75in 1fr;gap:.25in;padding:9pt 0;border-top:1pt solid #D5D9E6;break-inside:avoid}.st.nop{grid-template-columns:1fr}
+svg{width:100%;height:auto;display:block;font-family:AH,Verdana,sans-serif}
+.type{background:#FBF3E4;border-left:3pt solid #F49D2C;padding:3pt 7pt;font-weight:600}
+.see{font-weight:600}.box{border:1.4pt solid #1E2A5A;display:inline-block;width:10pt;height:10pt;margin-right:7pt;vertical-align:-1pt}
+table{width:100%;border-collapse:collapse;margin:5pt 0 8pt}th,td{text-align:left;vertical-align:top;border-bottom:1pt solid #D5D9E6;padding:4.5pt 9pt 4.5pt 0}tr{break-inside:avoid}
+.ln{border-bottom:1pt solid #7C86A8;height:25pt}.verse{border-left:4pt solid #17A398;padding-left:10pt;margin:14pt 0;color:#4F587A}
+.pr{border-left:3pt solid #8B4FC9;padding:2pt 0 2pt 9pt;margin-bottom:9pt;break-inside:avoid}ol,ul{margin:0 0 5pt;padding-left:17pt}.hero{width:4.4in;margin:10pt 0 12pt}
+.flow+.flow{break-before:auto;margin-top:26pt}h1{break-after:avoid}.goal{break-after:avoid}.keep{break-inside:avoid}.tight td,.tight th{padding:3pt 9pt 3pt 0;font-size:10.5pt}.tight h2{margin-top:9pt}.sur .ln{height:19pt}.sur table td{padding:4pt 6pt 4pt 0}.jobs p{font-size:10.7pt;margin-bottom:3pt}
+</style></head><body><script>window.SBS_BASE='../'</script><script src="../js/content.js"></script><script src="../js/survey.js"></script><script src="../js/pictures.js"></script><script>
+const t=new URLSearchParams(location.search).get('t')||'g',D=SBS,P=SBSPictures,N={p:'PowerPoint',g:'Google Slides',c:'Canva'}[t];
+const both=s=>String(s).replace(/\[\[([\s\S]*?)\|\|([\s\S]*?)(?:\|\|([\s\S]*?))?\]\]/g,(_,w,m,c)=>c===undefined?`${w} (Mac: ${m})`:w.length<22?`${w}${m===w?'':` (Mac: ${m})`} (Chromebook: ${c})`:`<br><b>Chromebook:</b> ${c}<br><b>Windows:</b> ${w}`+(m===w?'<br><b>Mac:</b> same as Windows':`<br><b>Mac:</b> ${m}`)).replace(/\{C\}/g,'Ctrl (Mac: Command)').replace(/<p>\s*<a class="btn[^>]*download>Download (.*?)<\/a>\s*<\/p>/g,'<p>From the Downloads page of the website, get $1.</p>');
+const win=o=>JSON.parse(JSON.stringify(o),(k,v)=>typeof v==='string'?v.replace(/\[\[([\s\S]*?)\|\|[\s\S]*?\]\]/g,'$1').replace(/\{C\}/g,'Ctrl'):v);
+const box='<span class="box"></span>',ln=n=>'<div class="ln"></div>'.repeat(n);
+function les(id,opt={}){const L=D.lessons[id];return `<div class="pg ${opt.skip?'':'flow'}"><div class="keep"><h1>${L.title}</h1><p class="goal">${L.goal}</p>${L.steps.map((s,i)=>{if(s.widget&&opt.skip)return '';const o=s[t+'p'],pic=o?P.picture(t,win(o)):s.pic?P.slide(s.pic):'',st=[s.stuck,s['stuck'+t]].filter(Boolean);
+ return `<div class="st ${pic?'':'nop'}">${pic?`<div>${pic}</div>`:''}<div><h3>${box}${s.t}</h3>${both((s.b||'')+(s[t]||'')+(s.a||''))}${s.see||s['see'+t]?`<p class="see">You should see: ${both(s.see||s['see'+t])}</p>`:''}${st.length?`<p><b>Not working?</b> ${both(st.join(' '))}</p>`:''}</div></div>`}).join('').replace('</div></div>','</div></div></div>')}<div class="keep"><h2>Before you move on</h2>${L.check.map(c=>`<p>${box}${c}</p>`).join('')}</div></div>`}
+const K=[['Undo','Ctrl + Z','Command + Z'],['Copy, then paste','Ctrl + C, Ctrl + V','Command + C, Command + V'],['Duplicate','Ctrl + D','Command + D'],['Link something','Ctrl + K','Command + K'],['Leave the show','Esc','Esc'],...(t==='g'?[['New slide','Ctrl + M','Control + M'],['Start the show','Ctrl + F5','Command + Return']]:t==='p'?[['Save','Ctrl + S','Command + S'],['Start the show','F5','Command + Shift + Return']]:[])];
+const pick=['Find my deck','Add a slide','Copy a slide','Add a picture','Something is covering my words','Line things up','Link a button to a slide','Make something appear on a click','See my notes while I present','Turn in my work','Put two windows side by side'];
+const V=D.survey.first,ord=[[1,0,2],[2,1,0],[0,2,1]],AB='abc';
+const sur=post=>`<div class="pg tight sur"><h1>${post?'After you finish':'Before you start'}</h1><p class="goal">${post?'Answer again without looking back at page 2. Then compare the pages.':'Two minutes. This is not a test or a grade, and low ratings are normal here. You will answer again at the end.'}</p><p>First name and last initial ________________ &nbsp; Date ______________</p>
+<h2>How confident are you?</h2><p>Circle one number. ${D.survey.scale.map((x,i)=>`<b>${i+1}</b> ${x}`).join('. ')}.</p><table>${V.skills.map(k=>`<tr><td>${k}</td>${[1,2,3,4].map(n=>`<td style="width:.45in"><b>${n}</b></td>`).join('')}</tr>`).join('')}</table>
+<h2>What would you do?</h2><p>Circle one letter, or write a question mark if you are not sure.</p>${V.know.map((q,i)=>`<div class="keep" style="margin-bottom:8pt"><p><b>${i+1}. ${q.q}</b></p>${ord[i].map((o,j)=>`<p style="margin:0 0 2pt 14pt">${AB[j]}. ${q.a[o]}</p>`).join('')}</div>`).join('')}
+${post?`<p style="margin-top:14pt"><b>Turn to the next page for the answers and the last few questions.</b></p></div><div class="pg"><h1>About the lessons</h1><p class="goal">Answers to the three questions: ${ord.map((o,i)=>(i+1)+' '+AB[o.indexOf(0)]).join(', ')}. Turn in your before and after pages if your teacher asks for them.</p><h2>Which lesson helped most? Why?</h2>${ln(3)}<h2>What was confusing?</h2>${ln(3)}<h2>What will you make next?</h2>${ln(4)}<h2>What would help you next?</h2>${D.survey.followUp.map(x=>'<p>'+box+x+'</p>').join('')}<p>Other: ______________________________________</p>`:''}</div>`;
+
+document.body.insertAdjacentHTML('beforeend',`
+<div class="pg"><h1>Slide by Slide: ${N}</h1><p class="goal">Student packet for Chromebook, Windows and Mac</p><div class="hero">${P.slide('fox1')}</div>
+<p>Pitch a game, then turn your pitch into a game people can play. Work beside your open deck and check off each step. You can stop anywhere and start again there next time.</p>
+<h2>What is inside</h2><table><tr><th>If you want to</th><th>Go to</th></tr><tr><td>See how much you learn</td><td>Before you start, and After you finish</td></tr><tr><td>Find one quick answer</td><td>Quick reference</td></tr><tr><td>Make three slides</td><td>Start your game pitch, then Finish and present your pitch</td></tr><tr><td>Make them playable</td><td>Build a choose-your-path game</td></tr><tr><td>Invent your own</td><td>Plan your own game</td></tr></table>
+<p>The pictures here are simple drawings. Your screen will show more buttons.</p>
+<p class="verse">“And whatsoever ye do, do it heartily, as to the Lord, and not unto men.”<br>Colossians 3:23, KJV</p></div>
+${sur(0)}
+<div class="pg tight"><h1>Quick reference</h1><h2>Shortcuts</h2><table><tr><th>Do this</th><th>Chromebook and Windows</th><th>Mac</th></tr>${K.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join('')}</table><h2>Where things are</h2><table>${pick.map(q=>{const h=D.help.find(x=>x[0]===q);return `<tr><td style="width:2.3in"><b>${h[0]}</b></td><td>${both(h[{p:2,g:3,c:4}[t]]).replace(/^<br>/,'')}</td></tr>`}).join('')}</table></div>
+${['start','finish'].map(x=>les(x)).join('')}${les('game',{skip:1})}
+<div class="pg"><h1>Plan your own game</h1><p class="goal">Fill this in first. Then open Game_Pitch_Template.pptx from the website and type over the blanks.</p><p>Name of the game: ________________________________</p>
+<h2>1. Hook</h2><p>What question makes people want to play?</p>${ln(2)}<h2>2. Goal</h2><p>The player must _______________ before _______________.</p>${ln(1)}<h2>3. Challenge</h2><p>What is the danger? What clue helps a smart player?</p>${ln(2)}<h2>4. Choice</h2><p>What is the good choice? What is the risky choice that still sounds smart?</p>${ln(3)}<h2>5. Win</h2><p>Why did the good choice work? What question will you leave people with?</p>${ln(2)}</div>
+<div class="pg"><h1>Connect it and check it</h1><p class="goal">Use this page after your first draft.</p><h2>Faith connection</h2>${['Creation: What good thing did God design here?','Fall: How do we see it broken or misused?','Redemption: How does Christ speak to that?','Restoration: What can I do about it now?'].map(q=>`<p style="margin-top:7pt">${q}</p>${ln(1)}`).join('')}
+<h2>Check every slide</h2>${['Someone can tell me the main idea after five seconds.','I can read it from the back of the room.','Every slide has its own title.','Pictures that matter have alt text.','No direction depends on color alone.','Every button goes to the right place in the slideshow.','I made, or have permission to use, every picture and sound.'].map(c=>`<p>${box}${c}</p>`).join('')}
+<h2>After someone plays it</h2><p>Where did they get stuck? What will you change?</p>${ln(3)}</div>
+${sur(1)}`);
+</script></body></html>
